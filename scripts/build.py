@@ -5,15 +5,16 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 DESC="Wool2String by myzticdev - Craft one wool into four string."
 MASTER="Wool2String-myzticdev-All-Versions.zip"
+MODERN_MAX_FORMAT = 129
 TARGETS=[
 ("1.13-1.13.2",4,"plain"),("1.14-1.14.4",4,"legacy"),
 ("1.15-1.16.1",5,"legacy"),("1.16.2-1.16.5",6,"legacy"),
 ("1.17-1.17.1",7,"legacy"),("1.18-1.18.1",8,"legacy"),
 ("1.18.2",9,"legacy"),("1.19-1.19.3",10,"legacy"),
 ("1.19.4",12,"legacy"),("1.20-1.20.1",15,"legacy"),
-("1.20.2-26.3",18,"modern"),("26.4-snapshot-1-10",122,"snapshot")]
+("1.20.2-26.4",18,"modern"),("26.4-snapshot-1-10",122,"snapshot")]
 OVERLAYS=[("ov_result",41,47,"stack"),("ov_path",48,56,"stack"),
-          ("ov_ingredient",57,121,"strings")]
+          ("ov_ingredient",57,MODERN_MAX_FORMAT,"strings")]
 SNAPSHOTS={"26.4-snapshot-1":(122,0),"26.4-snapshot-2":(122,1),
 "26.4-snapshot-3":(123,0),"26.4-snapshot-4":(124,0),
 "26.4-snapshot-5":(125,0),"26.4-snapshot-6":(125,1),
@@ -51,10 +52,10 @@ def meta(target):
     pack["pack_format"]=fmt
     if schema=="modern":
         pack.update(supported_formats={"min_inclusive":18,"max_inclusive":81},
-                    min_format=[18,0],max_format=[121,0])
+                    min_format=[18,0],max_format=[MODERN_MAX_FORMAT,0])
         return {"pack":pack,"overlays":{"entries":[{
             "directory":directory,"formats":{"min_inclusive":low,"max_inclusive":high},
-            "min_format":[low,0],"max_format":[high,0 if high==121 else 2147483647]}
+            "min_format":[low,0],"max_format":[high,0 if high==MODERN_MAX_FORMAT else 2147483647]}
             for directory,low,high,_ in OVERLAYS]}}
     return {"pack":pack}
 def active_recipes(files,fmt,entries):
@@ -79,7 +80,7 @@ def check_pack(files,target):
             required.add(path)
             check_recipe(parse(files[path]),overlay_schema)
         entries=meta(target)["overlays"]["entries"]
-        for current in range(18,122):
+        for current in range(18, MODERN_MAX_FORMAT + 1):
             active=active_recipes(files,current,entries)
             require(set(active)=={recipe_path(current)},"Overlay/path error at "+str(current))
             current_schema="legacy" if current<41 else "stack" if current<57 else "strings"

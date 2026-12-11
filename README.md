@@ -31,7 +31,7 @@ Something broken? [Open an issue](https://github.com/myzticdev/Wool2String/issue
 | Minecraft Java | Download |
 | --- | --- |
 | 26.4 Snapshots 1–10 | `Wool2String-26.4-snapshot-1-10.zip` (snapshot preview) |
-| 1.20.2 – 26.3 | `Wool2String-1.20.2-26.3.zip` |
+| 1.20.2 – 26.4 | `Wool2String-1.20.2-26.4.zip` |
 | 1.20 – 1.20.1 | `Wool2String-1.20-1.20.1.zip` |
 | 1.19.4 | `Wool2String-1.19.4.zip` |
 | 1.19 – 1.19.3 | `Wool2String-1.19-1.19.3.zip` |
@@ -43,9 +43,9 @@ Something broken? [Open an issue](https://github.com/myzticdev/Wool2String/issue
 | 1.14 – 1.14.4 | `Wool2String-1.14-1.14.4.zip` |
 | 1.13 – 1.13.2 | `Wool2String-1.13-1.13.2.zip` |
 
-Stable compatibility targets cover Java 1.13 through 26.3. The separate 26.4 snapshot preview covers snapshots 1–10 only, not later snapshots or the final 26.4 release.
+Stable compatibility targets cover Java 1.13 through 26.4. For the final Java 26.4 release, use the stable `Wool2String-1.20.2-26.4.zip`. The separate preview targets 26.4 snapshots 1–10.
 
-Compatibility is validated against datapack formats and recipe schemas; manual gameplay testing has not been completed. Bedrock Edition is not supported.
+Automated checks validate datapack formats and recipe schemas. A vanilla Java 26.4 server check verified that all 16 wool colors produce four string before and after a reload. Bedrock Edition is not supported.
 
 ---
 
