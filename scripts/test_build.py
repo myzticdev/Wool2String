@@ -36,10 +36,14 @@ class TestBuild(unittest.TestCase):
                 self.assertEqual(data["pack.png"],(build.ROOT/"src/pack.png").read_bytes())
                 self.assertIsNone(z.testzip())
     def test_overlay_boundaries(self):
-        with zipfile.ZipFile(io.BytesIO(self.outputs["Wool2String-1.20.2-26.3.zip"])) as z:
+        with zipfile.ZipFile(io.BytesIO(self.outputs["Wool2String-1.20.2-26.4.zip"])) as z:
             data={p:z.read(p) for p in z.namelist()}
-        entries=build.meta(build.TARGETS[-2])["overlays"]["entries"]
-        for fmt in (18,40,41,47,48,56,57,81,94,101,107,121):
+        metadata = json.loads(data["pack.mcmeta"])
+        entries = metadata["overlays"]["entries"]
+        self.assertEqual(metadata["pack"]["supported_formats"], {"min_inclusive": 18, "max_inclusive": 81})
+        self.assertEqual(metadata["pack"]["max_format"], [129, 0])
+        self.assertEqual(entries[-1]["max_format"], [129, 0])
+        for fmt in (18,40,41,47,48,56,57,81,94,101,107,121,122,128,129):
             active=build.active_recipes(data,fmt,entries)
             self.assertEqual(set(active),{build.recipe_path(fmt)})
             schema="legacy" if fmt<41 else "stack" if fmt<57 else "strings"
